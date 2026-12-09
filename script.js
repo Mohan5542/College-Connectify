@@ -30,7 +30,6 @@ document.addEventListener('DOMContentLoaded',function(){
   function restart(){start();}
   if(prev)prev.addEventListener('click',function(){go(-1);restart();});
   if(next)next.addEventListener('click',function(){go(1);restart();});
-  if(hero){hero.addEventListener('mouseenter',stop);hero.addEventListener('mouseleave',start);hero.addEventListener('focusin',stop);hero.addEventListener('focusout',start);}
   render();start();
  }
  var pdata=null;try{pdata=JSON.parse(document.getElementById('cc-popup-data').textContent);}catch(e){}

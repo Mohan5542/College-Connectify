@@ -396,3 +396,14 @@ body.cc-locked{overflow:hidden}
 .hero-color .hero-stats strong{font-size:1.32rem}
 .hero-color .eyebrow{font-size:.78rem}
 @media(max-width:560px){.hero-color .hero-panel .eyebrow::before,.hero-color .hero-panel .eyebrow::after{display:none}.hero-color .eyebrow{font-size:.7rem;letter-spacing:.16em;justify-content:center}}
+
+/* ===== V5.3: slider motion restored + clickable affordances ===== */
+.hero-track{transition:transform 1s cubic-bezier(.65,.05,.25,1)}
+.section p a:not(.btn),.section li a:not(.btn){color:var(--blue);font-weight:600;text-decoration:underline;text-decoration-color:rgba(29,78,216,.4);text-underline-offset:3px}
+.section p a:not(.btn):hover,.section li a:not(.btn):hover{color:var(--blue-dark);text-decoration-color:currentColor}
+.card h3 a{color:var(--blue)}
+.card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.details-link span:first-child{text-decoration:underline;text-decoration-color:rgba(29,78,216,.4);text-underline-offset:3px}
+.details-link:hover span:first-child{text-decoration-color:currentColor}
+footer p a{color:#C9D9FF;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+footer p a:hover{color:#fff;text-decoration-color:#fff}
