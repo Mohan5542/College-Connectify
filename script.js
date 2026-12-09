@@ -31,9 +31,7 @@ document.addEventListener('DOMContentLoaded',function(){
  }
  var pdata=null;try{pdata=JSON.parse(document.getElementById('cc-popup-data').textContent);}catch(e){}
  if(pdata){
-  var pkey='ccPopup_'+(pdata.college?pdata.college.replace(/\W+/g,'_'):'site'),seen=false;
-  try{seen=!!sessionStorage.getItem(pkey);}catch(e){}
-  if(!seen){setTimeout(function(){
+  setTimeout(function(){
    if(document.querySelector('.cc-popup-overlay'))return;
    var isC=!!pdata.college;
    function mono(n){return n.split(' ').filter(function(w){return w&&w[0]===w[0].toUpperCase()&&['of','the','and','for'].indexOf(w.toLowerCase())<0;}).slice(0,3).map(function(w){return w[0];}).join('').toUpperCase();}
@@ -44,8 +42,7 @@ document.addEventListener('DOMContentLoaded',function(){
    ov.innerHTML='<div class="cc-popup" role="dialog" aria-modal="true" aria-label="Admission enquiry form"><button class="cc-pop-close" type="button" aria-label="Close">×</button>'+headHtml+'<form class="cc-pop-form" novalidate><label>Full Name<input name="pname" type="text" autocomplete="name" placeholder="Your full name" required></label><label>Mobile Number<input name="pmobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required></label><label>Email<input name="pemail" type="email" autocomplete="email" placeholder="you@example.com" required></label><label>Interested Course<select name="pcourse" required><option value="">Select a course</option>'+opts+'</select></label><p class="cc-pop-error" hidden></p><button class="btn blue cc-pop-submit" type="submit">Request Free Counselling</button><p class="cc-pop-note">Free counselling • No spam • Reply on WhatsApp</p></form></div>';
    document.body.appendChild(ov);document.body.classList.add('cc-locked');
    var form=ov.querySelector('.cc-pop-form'),err=ov.querySelector('.cc-pop-error');
-   function markSeen(){try{sessionStorage.setItem(pkey,'1');}catch(e){}}
-   function close(){markSeen();ov.remove();document.body.classList.remove('cc-locked');document.removeEventListener('keydown',onKey);}
+   function close(){ov.remove();document.body.classList.remove('cc-locked');document.removeEventListener('keydown',onKey);}
    function onKey(e){if(e.key==='Escape')close();}
    document.addEventListener('keydown',onKey);
    ov.querySelector('.cc-pop-close').addEventListener('click',close);
@@ -58,13 +55,13 @@ document.addEventListener('DOMContentLoaded',function(){
     if(!/^[6-9][0-9]{9}$/.test(mob))return fail('Please enter a valid 10-digit Indian mobile number.');
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return fail('Please enter a valid email address.');
     if(!course)return fail('Please select your interested course.');
-    err.hidden=true;markSeen();
+    err.hidden=true;
     var lines=['Hello College Connectify, I want admission guidance.','Name: '+name,'Mobile: '+mob,'Email: '+email,'Interested Course: '+course];
     if(isC)lines.push('College: '+pdata.college);
     ov.querySelector('.cc-popup').innerHTML='<div class="cc-pop-success"><span class="cc-pop-check">✓</span><h3 class="cc-pop-title">Thank you, '+name.split(' ')[0]+'!</h3><p class="cc-pop-sub">Opening WhatsApp — our counsellor will guide you for free.</p></div>';
     window.open('https://wa.me/917093320572?text='+encodeURIComponent(lines.join('\n')),'_blank');
     setTimeout(function(){ov.remove();document.body.classList.remove('cc-locked');document.removeEventListener('keydown',onKey);},2600);
    });
-  },10000);}
+  },10000);
  }
 });
