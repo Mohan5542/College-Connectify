@@ -1,14 +1,16 @@
 document.addEventListener('DOMContentLoaded',function(){
- var q=document.getElementById('cq'),fs=document.getElementById('fs'),fst=document.getElementById('fst'),ft=document.getElementById('ft'),cnt=document.getElementById('ccount');
- function filt(){if(!q)return;var v=q.value.toLowerCase(),s=fs?fs.value:'',st=fst?fst.value:'',t=ft?ft.value:'',n=0;
- document.querySelectorAll('.college-card').forEach(function(c){var ok=c.dataset.name.toLowerCase().includes(v)&&(!s||c.dataset.stream.includes(s))&&(!st||c.dataset.state===st)&&(!t||c.dataset.type===t);c.style.display=ok?'':'none';if(ok)n++;});
- if(cnt)cnt.textContent=n+' colleges found';}
- [q,fs,fst,ft].forEach(function(e){if(e){e.addEventListener('input',filt);e.addEventListener('change',filt);}});
+ var q=document.getElementById('cq'),fs=document.getElementById('fs'),fst=document.getElementById('fst'),ft=document.getElementById('ft'),fc=document.getElementById('fc'),cnt=document.getElementById('ccount'),emp=document.getElementById('cempty');
+ function filt(){if(!q)return;var v=q.value.trim().toLowerCase(),s=fs?fs.value:'',st=fst?fst.value:'',t=ft?ft.value:'',cv=fc?fc.value:'',keys=cv?cv.split('|'):[],n=0;
+ document.querySelectorAll('.college-card').forEach(function(c){var hay=(c.dataset.name+' '+c.dataset.courses).toLowerCase();var ok=(!v||hay.includes(v))&&(!s||c.dataset.stream.includes(s))&&(!st||c.dataset.state===st)&&(!t||c.dataset.type===t)&&(!keys.length||keys.some(function(k){return c.dataset.courses.toLowerCase().includes(k.toLowerCase());}));c.style.display=ok?'':'none';if(ok)n++;});
+ if(cnt){if(cv&&n>0){cnt.textContent=n+' colleges offer '+fc.options[fc.selectedIndex].text;}else{cnt.textContent=n+' colleges found';}}
+ if(emp)emp.hidden=n>0;}
+ [q,fs,fst,ft,fc].forEach(function(e){if(e){e.addEventListener('input',filt);e.addEventListener('change',filt);}});
+ if(q){var P=new URLSearchParams(location.search);if(P.get('q'))q.value=P.get('q');if(fs&&P.get('stream'))fs.value=P.get('stream');if(fc&&P.get('course'))fc.value=P.get('course');if(fst&&P.get('state'))fst.value=P.get('state');if(ft&&P.get('type'))ft.value=P.get('type');if(P.get('q')||P.get('stream')||P.get('course')||P.get('state')||P.get('type'))filt();}
  var form=document.getElementById('applyForm');
  if(form){form.addEventListener('submit',function(ev){ev.preventDefault();var mob=form.querySelector('[name=mobile]').value.trim();
  if(!/^[6-9][0-9]{9}$/.test(mob)){alert('Please enter a valid 10-digit Indian mobile number.');return;}
  var msg='Hello College Connectify, I want admission guidance.%0AName: '+encodeURIComponent(form.querySelector('[name=name]').value)+'%0AMobile: '+mob+'%0ACourse: '+encodeURIComponent(form.querySelector('[name=course]').value)+'%0AState: '+encodeURIComponent(form.querySelector('[name=state]').value);
- window.open('https://wa.me/917093320572?text='+msg,'_blank');});}
+ window.open('https://wa.me/919703222544?text='+msg,'_blank');});}
  var track=document.querySelector('.hero-track');
  if(track){
   var slides=Array.prototype.slice.call(track.children),realCount=slides.length-1,current=0,timer=null,animating=false;
@@ -59,7 +61,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var lines=['Hello College Connectify, I want admission guidance.','Name: '+name,'Mobile: '+mob,'Email: '+email,'Interested Course: '+course];
     if(isC)lines.push('College: '+pdata.college);
     ov.querySelector('.cc-popup').innerHTML='<div class="cc-pop-success"><span class="cc-pop-check">✓</span><h3 class="cc-pop-title">Thank you, '+name.split(' ')[0]+'!</h3><p class="cc-pop-sub">Opening WhatsApp — our counsellor will guide you for free.</p></div>';
-    window.open('https://wa.me/917093320572?text='+encodeURIComponent(lines.join('\n')),'_blank');
+    window.open('https://wa.me/919703222544?text='+encodeURIComponent(lines.join('\n')),'_blank');
     setTimeout(function(){ov.remove();document.body.classList.remove('cc-locked');document.removeEventListener('keydown',onKey);},2600);
    });
   },10000);
