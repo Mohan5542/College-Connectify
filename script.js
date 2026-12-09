@@ -9,4 +9,62 @@ document.addEventListener('DOMContentLoaded',function(){
  if(!/^[6-9][0-9]{9}$/.test(mob)){alert('Please enter a valid 10-digit Indian mobile number.');return;}
  var msg='Hello College Connectify, I want admission guidance.%0AName: '+encodeURIComponent(form.querySelector('[name=name]').value)+'%0AMobile: '+mob+'%0ACourse: '+encodeURIComponent(form.querySelector('[name=course]').value)+'%0AState: '+encodeURIComponent(form.querySelector('[name=state]').value);
  window.open('https://wa.me/917093320572?text='+msg,'_blank');});}
+ var track=document.querySelector('.hero-track');
+ if(track){
+  var slides=Array.prototype.slice.call(track.children),realCount=slides.length-1,current=0,timer=null,animating=false;
+  var caption=document.querySelector('.hero-caption-name'),dotsWrap=document.querySelector('.hero-dots');
+  var prev=document.querySelector('.hero-prev'),next=document.querySelector('.hero-next'),hero=document.querySelector('.hero-home');
+  if(dotsWrap){slides.slice(0,realCount).forEach(function(slide,i){var b=document.createElement('button');b.type='button';b.className='hero-dot';b.setAttribute('aria-label','Show '+(slide.dataset.name||'campus')+' campus');b.addEventListener('click',function(){current=i;render();restart();});dotsWrap.appendChild(b);});}
+  function render(){track.style.transform='translateX(-'+(current*100)+'%)';var active=current%realCount;if(caption)caption.textContent=slides[active].dataset.name||'';if(dotsWrap){Array.prototype.forEach.call(dotsWrap.children,function(dot,i){dot.setAttribute('aria-current',i===active?'true':'false');});}}
+  function go(step){if(animating)return;var target=current+step;
+   if(target<0){track.style.transition='none';current=realCount;render();requestAnimationFrame(function(){requestAnimationFrame(function(){track.style.transition='';current=realCount-1;render();});});return;}
+   current=target;render();
+   if(target===realCount){animating=true;setTimeout(function(){track.style.transition='none';current=0;render();track.offsetHeight;track.style.transition='';animating=false;},1020);}
+  }
+  function start(){stop();timer=setInterval(function(){go(1);},5000);}
+  function stop(){if(timer)clearInterval(timer);}
+  function restart(){start();}
+  if(prev)prev.addEventListener('click',function(){go(-1);restart();});
+  if(next)next.addEventListener('click',function(){go(1);restart();});
+  if(hero){hero.addEventListener('mouseenter',stop);hero.addEventListener('mouseleave',start);hero.addEventListener('focusin',stop);hero.addEventListener('focusout',start);}
+  render();start();
+ }
+ var pdata=null;try{pdata=JSON.parse(document.getElementById('cc-popup-data').textContent);}catch(e){}
+ if(pdata){
+  var pkey='ccPopup_'+(pdata.college?pdata.college.replace(/\W+/g,'_'):'site'),seen=false;
+  try{seen=!!sessionStorage.getItem(pkey);}catch(e){}
+  if(!seen){setTimeout(function(){
+   if(document.querySelector('.cc-popup-overlay'))return;
+   var isC=!!pdata.college;
+   function mono(n){return n.split(' ').filter(function(w){return w&&w[0]===w[0].toUpperCase()&&['of','the','and','for'].indexOf(w.toLowerCase())<0;}).slice(0,3).map(function(w){return w[0];}).join('').toUpperCase();}
+   var logoHtml=isC?(pdata.logo?'<span class="cc-pop-logo"><img src="'+pdata.logo+'" alt="'+pdata.college+' logo"></span>':'<span class="cc-pop-logo cc-pop-mono">'+mono(pdata.college)+'</span>'):'<span class="cc-pop-brand"><span class="brand-mark" aria-hidden="true"></span></span>';
+   var headHtml=isC?('<div class="cc-pop-photo"><img src="'+(pdata.photo||'')+'" alt="'+pdata.college+' campus"></div>'+logoHtml+'<h3 class="cc-pop-title">'+pdata.college+'</h3><p class="cc-pop-sub">Admissions Open 2026-27 • '+pdata.city+', '+pdata.state+'<br>Interested in this college? Get free counselling.</p>'):(logoHtml+'<p class="cc-pop-brandword">College <span>Connectify</span></p><h3 class="cc-pop-title">Get Free Admission Counselling</h3><p class="cc-pop-sub">Admissions Open 2026-27 • Pan-India<br>Tell us your course — we will guide you for free.</p>');
+   var opts=pdata.courses.map(function(c){return '<option value="'+c+'">'+c+'</option>';}).join('');
+   var ov=document.createElement('div');ov.className='cc-popup-overlay';
+   ov.innerHTML='<div class="cc-popup" role="dialog" aria-modal="true" aria-label="Admission enquiry form"><button class="cc-pop-close" type="button" aria-label="Close">×</button>'+headHtml+'<form class="cc-pop-form" novalidate><label>Full Name<input name="pname" type="text" autocomplete="name" placeholder="Your full name" required></label><label>Mobile Number<input name="pmobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required></label><label>Email<input name="pemail" type="email" autocomplete="email" placeholder="you@example.com" required></label><label>Interested Course<select name="pcourse" required><option value="">Select a course</option>'+opts+'</select></label><p class="cc-pop-error" hidden></p><button class="btn blue cc-pop-submit" type="submit">Request Free Counselling</button><p class="cc-pop-note">Free counselling • No spam • Reply on WhatsApp</p></form></div>';
+   document.body.appendChild(ov);document.body.classList.add('cc-locked');
+   var form=ov.querySelector('.cc-pop-form'),err=ov.querySelector('.cc-pop-error');
+   function markSeen(){try{sessionStorage.setItem(pkey,'1');}catch(e){}}
+   function close(){markSeen();ov.remove();document.body.classList.remove('cc-locked');document.removeEventListener('keydown',onKey);}
+   function onKey(e){if(e.key==='Escape')close();}
+   document.addEventListener('keydown',onKey);
+   ov.querySelector('.cc-pop-close').addEventListener('click',close);
+   ov.addEventListener('click',function(e){if(e.target===ov)close();});
+   var first=ov.querySelector('[name=pname]');if(first)first.focus();
+   form.addEventListener('submit',function(ev){ev.preventDefault();
+    var name=form.pname.value.trim(),mob=form.pmobile.value.trim(),email=form.pemail.value.trim(),course=form.pcourse.value;
+    function fail(m){err.textContent=m;err.hidden=false;}
+    if(!name)return fail('Please enter your full name.');
+    if(!/^[6-9][0-9]{9}$/.test(mob))return fail('Please enter a valid 10-digit Indian mobile number.');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return fail('Please enter a valid email address.');
+    if(!course)return fail('Please select your interested course.');
+    err.hidden=true;markSeen();
+    var lines=['Hello College Connectify, I want admission guidance.','Name: '+name,'Mobile: '+mob,'Email: '+email,'Interested Course: '+course];
+    if(isC)lines.push('College: '+pdata.college);
+    ov.querySelector('.cc-popup').innerHTML='<div class="cc-pop-success"><span class="cc-pop-check">✓</span><h3 class="cc-pop-title">Thank you, '+name.split(' ')[0]+'!</h3><p class="cc-pop-sub">Opening WhatsApp — our counsellor will guide you for free.</p></div>';
+    window.open('https://wa.me/917093320572?text='+encodeURIComponent(lines.join('\n')),'_blank');
+    setTimeout(function(){ov.remove();document.body.classList.remove('cc-locked');document.removeEventListener('keydown',onKey);},2600);
+   });
+  },10000);}
+ }
 });
