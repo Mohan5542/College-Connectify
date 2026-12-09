@@ -1,17 +1,36 @@
 document.addEventListener('DOMContentLoaded',function(){
  var q=document.getElementById('cq'),fs=document.getElementById('fs'),fst=document.getElementById('fst'),ft=document.getElementById('ft'),fc=document.getElementById('fc'),cnt=document.getElementById('ccount'),emp=document.getElementById('cempty');
- function filt(){if(!q)return;var v=q.value.trim().toLowerCase(),s=fs?fs.value:'',st=fst?fst.value:'',t=ft?ft.value:'',cv=fc?fc.value:'',keys=cv?cv.split('|'):[],n=0;
- document.querySelectorAll('.college-card').forEach(function(c){var hay=(c.dataset.name+' '+c.dataset.courses).toLowerCase();var ok=(!v||hay.includes(v))&&(!s||c.dataset.stream.includes(s))&&(!st||c.dataset.state===st)&&(!t||c.dataset.type===t)&&(!keys.length||keys.some(function(k){return c.dataset.courses.toLowerCase().includes(k.toLowerCase());}));c.style.display=ok?'':'none';if(ok)n++;});
- if(cnt){if(cv&&n>0){cnt.textContent=n+' colleges offer '+fc.options[fc.selectedIndex].text;}else{cnt.textContent=n+' colleges found';}}
- if(emp)emp.hidden=n>0;}
+ function nz(s){return (s||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+ function filt(){if(!q)return;var v=q.value.trim().toLowerCase(),s=fs?fs.value:'',st=fst?fst.value:'',t=ft?ft.value:'',cv=fc?fc.value:'',keys=cv?cv.split('|'):[],n=0,cards=document.querySelectorAll('.college-card');
+ cards.forEach(function(c){var hay=(c.dataset.name+' '+c.dataset.courses).toLowerCase();var ok=(!v||hay.includes(v))&&(!s||c.dataset.stream.includes(s))&&(!st||c.dataset.state===st)&&(!t||c.dataset.type===t)&&(!keys.length||keys.some(function(k){return c.dataset.courses.toLowerCase().includes(k.toLowerCase());}));c.style.display=ok?'':'none';if(ok)n++;});
+ var sg=document.getElementById('csugg');
+ if(n===0&&v){var ck=nz(v),courseKeys=null,courseLabel='';
+  if(fc){for(var i=1;i<fc.options.length;i++){var o=fc.options[i],ks=o.value.split('|');var hit=ks.some(function(k){var nk=nz(k);return nk.length>=3&&(ck.indexOf(nk)>-1||nk.indexOf(ck)>-1);})||(nz(o.text).length>=3&&(ck.indexOf(nz(o.text))>-1||nz(o.text).indexOf(ck)>-1));if(hit){courseKeys=ks;courseLabel=o.text;break;}}}
+  var shown=0;
+  cards.forEach(function(c){var sug=false;
+   if(courseKeys){sug=courseKeys.some(function(k){return c.dataset.courses.toLowerCase().includes(k.toLowerCase());});}
+   else{sug=['iit-bombay','iit-delhi','iit-madras','bits-pilani','vit-vellore','gitam-visakhapatnam'].indexOf(c.dataset.slug)>-1;}
+   c.style.display=sug?'':'none';if(sug)shown++;});
+  if(sg&&shown>0){sg.hidden=false;sg.textContent=courseKeys?('No exact match for your search — colleges offering '+courseLabel+' (suggestions):'):('No exact match for your search — suggested colleges for you:');}
+  else if(sg){sg.hidden=true;}
+  if(emp)emp.hidden=shown>0;
+ } else { if(sg)sg.hidden=true; if(emp)emp.hidden=n>0; }
+ if(cnt){if(cv&&n>0){cnt.textContent=n+' colleges offer '+fc.options[fc.selectedIndex].text;}else{cnt.textContent=n+' colleges found';}}}
  [q,fs,fst,ft,fc].forEach(function(e){if(e){e.addEventListener('input',filt);e.addEventListener('change',filt);}});
  if(q){var P=new URLSearchParams(location.search);if(P.get('q'))q.value=P.get('q');if(fs&&P.get('stream'))fs.value=P.get('stream');if(fc&&P.get('course'))fc.value=P.get('course');if(fst&&P.get('state'))fst.value=P.get('state');if(ft&&P.get('type'))ft.value=P.get('type');if(P.get('q')||P.get('stream')||P.get('course')||P.get('state')||P.get('type'))filt();}
+ var sb=document.getElementById('csearch');
+ if(sb)sb.addEventListener('click',function(){filt();var tb=document.querySelector('.searchbar');if(tb)tb.scrollIntoView({behavior:'smooth',block:'start'});});
  var YN=new Date(),YS=YN.getFullYear()+(YN.getMonth()>=10?1:0),YL=YS+'-'+String(YS+1).slice(2);
  document.querySelectorAll('.yr').forEach(function(e){e.textContent=YL;});
  var form=document.getElementById('applyForm');
  if(form){form.addEventListener('submit',function(ev){ev.preventDefault();var mob=form.querySelector('[name=mobile]').value.trim();
  if(!/^[6-9][0-9]{9}$/.test(mob)){alert('Please enter a valid 10-digit Indian mobile number.');return;}
  var msg='Hello College Connectify, I want admission guidance.%0AName: '+encodeURIComponent(form.querySelector('[name=name]').value)+'%0AMobile: '+mob+'%0ACourse: '+encodeURIComponent(form.querySelector('[name=course]').value)+'%0AState: '+encodeURIComponent(form.querySelector('[name=state]').value);
+ window.open('https://wa.me/919703222544?text='+msg,'_blank');});}
+ var cform=document.getElementById('contactForm');
+ if(cform){cform.addEventListener('submit',function(ev){ev.preventDefault();var mob=cform.querySelector('[name=mobile]').value.trim();
+ if(!/^[6-9][0-9]{9}$/.test(mob)){alert('Please enter a valid 10-digit Indian mobile number.');return;}
+ var msg='Hello College Connectify, I have an enquiry.%0AName: '+encodeURIComponent(cform.querySelector('[name=name]').value)+'%0AMobile: '+mob+'%0AEmail: '+encodeURIComponent(cform.querySelector('[name=email]').value)+'%0ATopic: '+encodeURIComponent(cform.querySelector('[name=topic]').value)+'%0AMessage: '+encodeURIComponent(cform.querySelector('[name=message]').value);
  window.open('https://wa.me/919703222544?text='+msg,'_blank');});}
  var track=document.querySelector('.hero-track');
  if(track){

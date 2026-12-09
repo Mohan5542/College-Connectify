@@ -407,3 +407,9 @@ body.cc-locked{overflow:hidden}
 .details-link:hover span:first-child{text-decoration-color:currentColor}
 footer p a{color:#C9D9FF;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
 footer p a:hover{color:#fff;text-decoration-color:#fff}
+
+/* ===== V5.4: documents list + suggestions heading ===== */
+.doc-list{columns:2;column-gap:30px;margin:0 0 10px;padding-left:20px}
+.doc-list li{margin:0 0 8px;break-inside:avoid}
+@media(max-width:700px){.doc-list{columns:1}}
+#csugg{margin:26px 0 4px}
