@@ -125,10 +125,10 @@ ol.steps li,ul li{margin-bottom:6px}
 .iit-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;color:#fff;font-weight:700;font-size:.95rem;background:linear-gradient(transparent,rgba(11,31,77,.78))}
 @keyframes iitScroll{to{transform:translateX(-50%)}}
 @media(max-width:700px){.iit-card{width:230px;height:150px}}
-.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:heroFade 21s linear infinite}
-@keyframes heroFade{0%{opacity:0}3%{opacity:1}14.3%{opacity:1}17.5%{opacity:0}100%{opacity:0}}
-.hero-home h1{text-shadow:0 2px 24px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9),0 1px 3px rgba(255,255,255,.9)}
-.hero-lead{font-weight:500;text-shadow:0 1px 14px rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.9)}
+.hero-track{position:absolute;inset:0;display:flex;transition:transform .95s cubic-bezier(.65,.05,.25,1);will-change:transform}
+.hero-bg{flex:0 0 100%;height:100%;background-size:cover;background-position:center}
+.hero-home h1{color:#05080F;text-shadow:0 2px 24px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9),0 1px 3px rgba(255,255,255,.9)}
+.hero-lead{color:#0A0A0A;font-weight:500;text-shadow:0 1px 14px rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.9)}
 
 
 /* ===== Format pass: centered headings + official tables ===== */
