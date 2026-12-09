@@ -387,3 +387,12 @@ body.cc-locked{overflow:hidden}
 .hero-color .hero-ctas .btn:not(.blue){background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.55)}
 .hero-color .hero-ctas .btn:not(.blue):hover{background:rgba(255,255,255,.18);color:#fff}
 @media(max-width:760px){.hero-color{min-height:0;padding:56px 0 116px}}
+
+/* ===== Hero V5.2: smaller hero text, lighter overlay (photos visible) ===== */
+.hero-color{min-height:760px;padding:84px 0 118px}
+.hero-color .hero-overlay{background:linear-gradient(103deg,rgba(7,24,58,.60) 0%,rgba(11,31,77,.52) 42%,rgba(29,78,216,.40) 78%,rgba(29,78,216,.32) 100%)}
+.hero-color h1{font-size:clamp(2.5rem,4.4vw,3.9rem);line-height:1.07}
+.hero-color .hero-lead{font-size:1.02rem;max-width:780px;text-shadow:0 2px 14px rgba(3,10,30,.45)}
+.hero-color .hero-stats strong{font-size:1.32rem}
+.hero-color .eyebrow{font-size:.78rem}
+@media(max-width:560px){.hero-color .hero-panel .eyebrow::before,.hero-color .hero-panel .eyebrow::after{display:none}.hero-color .eyebrow{font-size:.7rem;letter-spacing:.16em;justify-content:center}}
